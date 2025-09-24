@@ -36,7 +36,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.getSolanaCompatibleProof = getSolanaCompatibleProof;
 // @ts-ignore
 const ff = __importStar(require("ffjavascript"));
-const proofUtils_1 = require("proofUtils");
+const pkg_1 = require("../proof_utils/pkg");
 const g1Uncompressed = (curve, p1Raw) => {
     const p1 = curve.G1.fromObject(p1Raw);
     let buff = new Uint8Array(64);
@@ -58,7 +58,7 @@ async function getSolanaCompatibleProof(proof, publicSignals) {
     console.log('proofProc', proofProc);
     let proofA = g1Uncompressed(curve, proofProc.pi_a);
     // @ts-ignore
-    proofA = (0, proofUtils_1.convert_proof)(proofA);
+    proofA = (0, pkg_1.convert_proof)(proofA);
     const proofB = g2Uncompressed(curve, proofProc.pi_b);
     const proofC = g1Uncompressed(curve, proofProc.pi_c);
     return {

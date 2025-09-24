@@ -29,11 +29,10 @@
   "dependencies": {
     "commander": "^12.1.0",
     "ffjavascript": "^0.3.1",
-    "proofUtils": "file:./proof_utils/pkg",
     "typescript": "^5.8.3"
   },
   "scripts": {
-    "build": "npm run build:proofUtils && tsc",
+    "build": "tsc",
     "build:proofUtils": "cd proof_utils && ./build.sh && cd -",
     "build:proofUtils:web": "cd proof_utils && wasm-pack build --target web --out-dir pkg-web && cd -",
     "build:proofUtils:bundler": "cd proof_utils && wasm-pack build --target bundler --out-dir pkg-bundler && cd -",

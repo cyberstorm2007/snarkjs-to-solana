@@ -1,6 +1,6 @@
 // @ts-ignore
 import * as ff from "ffjavascript";
-import {convert_proof} from "proofUtils";
+import { convert_proof } from "../proof_utils/pkg";
 
 const g1Uncompressed = (curve: any, p1Raw: any) => {
     const p1 = curve.G1.fromObject(p1Raw);
@@ -29,7 +29,7 @@ export async function getSolanaCompatibleProof(proof: any, publicSignals: any) {
     let proofA = g1Uncompressed(curve, proofProc.pi_a);
     // @ts-ignore
     proofA = convert_proof(proofA);
-    
+
     const proofB = g2Uncompressed(curve, proofProc.pi_b);
     const proofC = g1Uncompressed(curve, proofProc.pi_c);
 
