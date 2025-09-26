@@ -39,4 +39,5 @@ export async function getSolanaCompatibleProof(proof: any, publicSignals: any) {
         proofC,
         publicSignals: publicSignals.map((x: any) => to32ByteBuffer(BigInt(x))),
     }
+
 }
